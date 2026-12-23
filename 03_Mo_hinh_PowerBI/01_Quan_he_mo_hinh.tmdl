@@ -1,0 +1,238 @@
+createOrReplace
+
+	relationship f_nhap_tuan
+		fromColumn: F_Nhap.Tuan
+		toColumn: DM_Tuan.Tuan
+
+	relationship f_xuat_tuan
+		fromColumn: F_Xuat.Tuan
+		toColumn: DM_Tuan.Tuan
+
+	relationship f_tonkho_tuan
+		fromColumn: F_TonKho.Tuan
+		toColumn: DM_Tuan.Tuan
+
+	relationship f_dichvu_tuan
+		fromColumn: F_DichVu.Tuan
+		toColumn: DM_Tuan.Tuan
+
+	relationship f_tonlau_tuan
+		fromColumn: F_TonLau.Tuan
+		toColumn: DM_Tuan.Tuan
+
+	relationship f_baotri_tuan
+		fromColumn: F_BaoTri.Tuan
+		toColumn: DM_Tuan.Tuan
+
+	relationship f_nhap_makho
+		fromColumn: F_Nhap.MaKho
+		toColumn: DM_Kho.MaKho
+
+	relationship f_nhap_mavt
+		fromColumn: F_Nhap.MaVT
+		toColumn: DM_VatTu.MaVT
+
+	relationship f_xuat_makho
+		fromColumn: F_Xuat.MaKho
+		toColumn: DM_Kho.MaKho
+
+	relationship f_xuat_mavt
+		fromColumn: F_Xuat.MaVT
+		toColumn: DM_VatTu.MaVT
+
+	relationship f_tonkho_makho
+		fromColumn: F_TonKho.MaKho
+		toColumn: DM_Kho.MaKho
+
+	relationship f_tonkho_mavt
+		fromColumn: F_TonKho.MaVT
+		toColumn: DM_VatTu.MaVT
+
+	relationship f_tonlau_makho
+		fromColumn: F_TonLau.MaKho
+		toColumn: DM_Kho.MaKho
+
+	relationship f_tonlau_mavt
+		fromColumn: F_TonLau.MaVT
+		toColumn: DM_VatTu.MaVT
+
+	relationship f_baotri_makho
+		fromColumn: F_BaoTri.MaKho
+		toColumn: DM_Kho.MaKho
+
+	relationship f_baotri_mavt
+		fromColumn: F_BaoTri.MaVT
+		toColumn: DM_VatTu.MaVT
+
+	relationship f_nhap_mact
+		fromColumn: F_Nhap.MaCT
+		toColumn: DM_CongTrinh.MaCT
+
+	relationship f_xuat_mact
+		fromColumn: F_Xuat.MaCT
+		toColumn: DM_CongTrinh.MaCT
+
+	relationship f_dichvu_mact
+		fromColumn: F_DichVu.MaCT
+		toColumn: DM_CongTrinh.MaCT
+
+	relationship f_nhap_mancc
+		fromColumn: F_Nhap.MaNCC
+		toColumn: DM_NCC.MaNCC
+
+	ref table F_TonKho
+
+		measure 'Tồn đầu' = DIVIDE(SUM(F_TonKho[TonDau]), 1e6)
+			formatString: #,0.0
+
+		measure 'Tồn cuối' = DIVIDE(SUM(F_TonKho[TonCuoi]), 1e6)
+			formatString: #,0.0
+
+		measure 'Tồn cuối tuần trước' = CALCULATE([Tồn cuối], DM_Tuan[Tuan] = SELECTEDVALUE(DM_Tuan[Tuan]) - 1)
+			formatString: #,0.0
+
+		measure '% Tồn cuối so tuần trước' = DIVIDE([Tồn cuối] - [Tồn cuối tuần trước], [Tồn cuối tuần trước])
+			formatString: +0.0%;-0.0%;0.0%
+
+		measure 'Tỷ trọng tồn' = DIVIDE([Tồn cuối], CALCULATE([Tồn cuối], ALLSELECTED(DM_VatTu), ALLSELECTED(F_TonKho[NhomTop7]), ALLSELECTED(DM_Kho)))
+			formatString: 0.0%
+
+		measure 'Số mặt hàng tồn' = DISTINCTCOUNT(F_TonKho[MaVT])
+			formatString: 0
+
+		measure 'Số kho' = DISTINCTCOUNT(F_TonKho[MaKho])
+			formatString: 0
+
+		measure 'Chưa phân nhóm' = CALCULATE([Tồn cuối], DM_VatTu[NhomVT] = "Chưa phân nhóm")
+			formatString: #,0.0
+
+		measure '% Chưa phân nhóm' = DIVIDE([Chưa phân nhóm], [Tồn cuối])
+			formatString: 0.0%
+
+	ref table F_Nhap
+
+		measure 'Tổng nhập' = DIVIDE(SUM(F_Nhap[ThanhTien]), 1e6)
+			formatString: #,0.0
+
+		measure 'Nhập NCC' = CALCULATE([Tổng nhập], F_Nhap[NguonNhap] = "Mua NCC")
+			formatString: #,0.0
+
+		measure 'Trả về' = CALCULATE([Tổng nhập], F_Nhap[NguonNhap] = "Trả về")
+			formatString: #,0.0
+
+		measure 'Số NCC' = CALCULATE(DISTINCTCOUNT(F_Nhap[MaNCC]), F_Nhap[NguonNhap] = "Mua NCC")
+			formatString: 0
+
+		measure 'Số CT trả về' = CALCULATE(DISTINCTCOUNT(F_Nhap[MaCT]), F_Nhap[NguonNhap] = "Trả về")
+			formatString: 0
+
+		measure 'Tỷ trọng top 3 NCC' = DIVIDE(SUMX(TOPN(3, VALUES(DM_NCC[MaNCC]), [Nhập NCC]), [Nhập NCC]), [Nhập NCC])
+			formatString: 0.0%
+
+		measure 'Lũy kế NCC %' = VAR cur = [Nhập NCC] VAR tong = CALCULATE([Nhập NCC], ALLSELECTED(DM_NCC)) VAR cum = SUMX(FILTER(ALLSELECTED(DM_NCC[MaNCC]), CALCULATE([Nhập NCC]) >= cur), CALCULATE([Nhập NCC])) RETURN IF(NOT ISBLANK(cur), DIVIDE(cum, tong))
+			formatString: 0.0%
+
+		measure 'Tỷ trọng nhập' = DIVIDE([Tổng nhập], CALCULATE([Tổng nhập], ALLSELECTED(DM_NCC), ALLSELECTED(DM_CongTrinh), ALLSELECTED(DM_VatTu)))
+			formatString: 0.0%
+
+		measure 'Nhập tuần trước' = CALCULATE([Tổng nhập], DM_Tuan[Tuan] = SELECTEDVALUE(DM_Tuan[Tuan]) - 1)
+			formatString: #,0.0
+
+		measure '% Nhập so tuần trước' = DIVIDE([Tổng nhập] - [Nhập tuần trước], [Nhập tuần trước])
+			formatString: +0.0%;-0.0%;0.0%
+
+		measure 'Số lượng nhập' = SUM(F_Nhap[SoLuong])
+			formatString: #,0
+
+	ref table F_Xuat
+
+		measure 'Tổng xuất' = DIVIDE(SUM(F_Xuat[ThanhTien]), 1e6)
+			formatString: #,0.0
+
+		measure 'Xuất tuần trước' = CALCULATE([Tổng xuất], DM_Tuan[Tuan] = SELECTEDVALUE(DM_Tuan[Tuan]) - 1)
+			formatString: #,0.0
+
+		measure '% Xuất so tuần trước' = DIVIDE([Tổng xuất] - [Xuất tuần trước], [Xuất tuần trước])
+			formatString: +0.0%;-0.0%;0.0%
+
+		measure 'Thay đổi xuất' = IF(NOT ISBLANK([Xuất tuần trước]) || NOT ISBLANK([Tổng xuất]), [Tổng xuất] - [Xuất tuần trước])
+			formatString: +#,0.0;-#,0.0;0.0
+
+		measure 'Số công trình xuất' = DISTINCTCOUNT(F_Xuat[MaCT])
+			formatString: 0
+
+		measure 'Xuất CT lớn nhất' = MAXX(VALUES(DM_CongTrinh[MaCT]), [Tổng xuất])
+			formatString: #,0.0
+
+		measure 'CT xuất nhiều nhất' = CONCATENATEX(TOPN(1, VALUES(DM_CongTrinh[CongTrinh]), [Tổng xuất]), DM_CongTrinh[CongTrinh], ", ")
+
+		measure 'Tỷ trọng xuất' = DIVIDE([Tổng xuất], CALCULATE([Tổng xuất], ALLSELECTED(DM_CongTrinh), ALLSELECTED(DM_VatTu)))
+			formatString: 0.0%
+
+		measure 'Dùng nhiều' = CALCULATE([Tổng xuất], F_Xuat[NhomSuDung] = "Dùng nhiều")
+			formatString: #,0.0
+
+		measure 'Số VT dùng nhiều' = CALCULATE(DISTINCTCOUNT(F_Xuat[MaVT]), F_Xuat[NhomSuDung] = "Dùng nhiều")
+			formatString: 0
+
+		measure '% Dùng nhiều' = DIVIDE([Dùng nhiều], [Tổng xuất])
+			formatString: 0.0%
+
+		measure 'Phần còn lại' = [Tổng xuất] - [Dùng nhiều]
+			formatString: #,0.0
+
+		measure 'VT đứng đầu' = CONCATENATEX(TOPN(1, VALUES(DM_VatTu[TenVatTu]), [Dùng nhiều]), DM_VatTu[TenVatTu], ", ")
+
+		measure 'Giá trị VT đứng đầu' = MAXX(VALUES(DM_VatTu[MaVT]), [Dùng nhiều])
+			formatString: #,0.0
+
+		measure 'Số lượng xuất' = SUM(F_Xuat[SoLuong])
+			formatString: #,0
+
+	ref table F_DichVu
+
+		measure 'Dịch vụ ngoài' = DIVIDE(SUM(F_DichVu[ChiPhi]), 1e6)
+			formatString: #,0.0
+
+		measure 'Số CT dịch vụ' = DISTINCTCOUNT(F_DichVu[MaCT])
+			formatString: 0
+
+		measure 'Số dòng dịch vụ' = COUNTROWS(F_DichVu)
+			formatString: 0
+
+		measure 'Số loại dịch vụ' = DISTINCTCOUNT(F_DichVu[LoaiDV])
+			formatString: 0
+
+		measure 'Chi phí DV lớn nhất' = MAXX(VALUES(DM_CongTrinh[MaCT]), [Dịch vụ ngoài])
+			formatString: #,0.0
+
+		measure 'CT dịch vụ lớn nhất' = CONCATENATEX(TOPN(1, VALUES(DM_CongTrinh[CongTrinh]), [Dịch vụ ngoài]), DM_CongTrinh[CongTrinh], ", ")
+
+		measure 'Tỷ trọng dịch vụ' = DIVIDE([Dịch vụ ngoài], CALCULATE([Dịch vụ ngoài], ALLSELECTED(DM_CongTrinh), ALLSELECTED(F_DichVu[LoaiDV]), ALLSELECTED(F_DichVu[SoPhieu])))
+			formatString: 0.0%
+
+	ref table F_TonLau
+
+		measure 'Tồn lâu' = DIVIDE(CALCULATE(SUM(F_TonLau[GiaTri]), F_TonLau[PhamVi] = "Trong tồn"), 1e6)
+			formatString: #,0.0
+
+		measure 'Số lô tồn lâu' = CALCULATE(COUNTROWS(F_TonLau), F_TonLau[PhamVi] = "Trong tồn")
+			formatString: 0
+
+		measure 'Số MH tồn lâu' = CALCULATE(DISTINCTCOUNT(F_TonLau[MaVT]), F_TonLau[PhamVi] = "Trong tồn")
+			formatString: 0
+
+		measure '% Tồn lâu trong tồn kho' = DIVIDE([Tồn lâu], [Tồn cuối])
+			formatString: 0.0%
+
+		measure 'Ngoài tổng tồn' = DIVIDE(CALCULATE(SUM(F_TonLau[GiaTri]), F_TonLau[PhamVi] <> "Trong tồn"), 1e6)
+			formatString: #,0.0
+
+		measure 'Tồn lâu tuần trước' = CALCULATE([Tồn lâu], DM_Tuan[Tuan] = SELECTEDVALUE(DM_Tuan[Tuan]) - 1)
+			formatString: #,0.0
+
+		measure '% Tồn lâu so tuần trước' = DIVIDE([Tồn lâu] - [Tồn lâu tuần trước], [Tồn lâu tuần trước])
+			formatString: +0.0%;-0.0%;0.0%
+
+		measure 'Số lượng tồn lâu' = CALCULATE(SUM(F_TonLau[SoLuong]), F_TonLau[PhamVi] = "Trong tồn")
+			formatString: #,0

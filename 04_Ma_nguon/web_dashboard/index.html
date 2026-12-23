@@ -1,0 +1,219 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>#dash-root{--dash-gutter:0}
+.kv-shell{container-type:inline-size;container-name:kv;font-family:var(--font-anthropic-sans);color:var(--color-fg);
+  --wine:#8A2B46;--wine2:#6E1F38;--teal:#4B8B87;--bar:#D99AAB;
+  --soft:color-mix(in srgb,var(--color-fg) 4.5%,var(--color-bg));
+  --line:color-mix(in srgb,var(--color-fg) 13%,transparent);
+  --line2:color-mix(in srgb,var(--color-fg) 7%,transparent);
+  --muted:var(--color-fg-muted)}
+.kv-shell [hidden]{display:none!important}
+.kv-app{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:780px}
+
+/* ── thanh bên ── */
+.kv-side{position:relative;overflow:hidden;background:linear-gradient(186deg,#80284A 0%,#64192F 52%,#4B1326 100%);color:#fff;padding:26px 14px 20px;display:flex;flex-direction:column;gap:2px}
+.kv-brand{display:flex;align-items:center;gap:12px;padding:0 8px 24px}
+.kv-brand svg{width:40px;height:40px;flex:none}
+.kv-brand b{display:block;font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.1}
+.kv-brand small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.08em;opacity:.85;margin-top:4px}
+.kv-navh{margin:20px 10px 8px;font-size:10.5px;font-weight:600;letter-spacing:.09em;opacity:.72}
+.kv-nav{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;border-radius:8px;background:transparent;color:#fff;font:inherit;font-size:14.5px;text-align:left;cursor:pointer;opacity:.93}
+.kv-nav svg{width:19px;height:19px;flex:none}
+.kv-nav:hover{background:rgba(255,255,255,.09)}
+.kv-nav.is-on{background:#fff;color:var(--wine2);font-weight:650;opacity:1;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.kv-nav:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.kv-art{margin-top:auto;padding-top:28px;opacity:.17}
+.kv-art svg{width:100%;height:auto;display:block}
+.kv-foot{font-size:12.5px;opacity:.82;margin:10px 10px 0}
+
+/* ── vùng chính ── */
+.kv-main{background:var(--soft);padding:26px 30px 34px;min-width:0}
+.kv-page{display:flex;flex-direction:column;gap:18px}
+.kv-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 20px}
+.kv-head h1{margin:0;font-size:30px;font-weight:650;letter-spacing:-.015em;line-height:1.15}
+.kv-sub{margin:7px 0 0;color:var(--muted);font-size:14px;display:flex;gap:10px;flex-wrap:wrap}
+.kv-ctrls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kv-ctrls .dash-select{font-size:13.5px}
+.kv-tuan{width:240px}.kv-unit{width:150px}
+.kv-reset{border:0;border-radius:6px;background-color:color-mix(in srgb,var(--wine) 10%,var(--color-bg));color:var(--wine);font:inherit;font-weight:600;font-size:14px;padding:9px 22px;cursor:pointer;white-space:nowrap}
+.kv-reset:hover{background-color:color-mix(in srgb,var(--wine) 17%,var(--color-bg))}
+.kv-reset:focus-visible,.kv-tab:focus-visible,.kv-exp:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+
+/* ── chỉ số ── */
+.kv-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--color-bg);border-radius:12px;box-shadow:0 0 0 1px var(--line2),0 1px 3px rgba(0,0,0,.04)}
+.kv-kpi{position:relative;padding:16px 20px 18px;min-width:0}
+.kv-kpi+.kv-kpi::before{content:'';position:absolute;left:0;top:22px;bottom:22px;width:1px;background:var(--line)}
+.kv-kpi--hero+.kv-kpi::before{display:none}
+.kv-kpi--hero{background:linear-gradient(160deg,#962F4E,#7A2440);color:#fff;border-radius:12px;box-shadow:0 4px 14px rgba(122,36,64,.28)}
+.kv-kpi-l{font-size:14.5px;font-weight:650;line-height:1.3}
+.kv-kpi-v{font-size:30px;font-weight:500;text-align:center;margin:12px 0 8px;font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1.1;overflow-wrap:anywhere}
+.kv-kpi-s{font-size:13px;color:var(--muted);text-align:center;line-height:1.4}
+.kv-kpi--hero .kv-kpi-s{color:rgba(255,255,255,.88)}
+.kv-chg{font-weight:600}
+.kv-up::before{content:'▲ ';font-size:.8em}
+.kv-down::before{content:'▼ ';font-size:.8em}
+
+/* ── thẻ ── */
+.kv-grid2{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:18px}
+.kv-grid2--even{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+.kv-grid2--wide{grid-template-columns:minmax(0,2.3fr) minmax(0,1fr)}
+.kv-card{background:var(--color-bg);border-radius:12px;padding:16px 18px 14px;box-shadow:0 0 0 1px var(--line2),0 1px 3px rgba(0,0,0,.04);min-width:0}
+.kv-cardhead{display:flex;justify-content:space-between;gap:10px 16px;align-items:flex-start;flex-wrap:wrap}
+.kv-card h2{margin:0;font-size:18px;font-weight:650;letter-spacing:-.01em}
+.kv-note{margin:5px 0 12px;color:var(--muted);font-size:13px}
+.kv-loc{width:230px;font-size:13.5px}
+.kv-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.kv-tabs{display:flex;gap:4px}
+.kv-tab{border:0;background-color:transparent;padding:8px 18px;border-radius:6px;font:inherit;font-weight:600;font-size:14px;color:var(--muted);cursor:pointer}
+.kv-tab.is-on{background-color:color-mix(in srgb,var(--wine) 10%,var(--color-bg));color:var(--wine)}
+.kv-chart{position:relative;min-height:var(--h,250px)}
+.kv-foot2{margin:14px 0 2px;color:var(--muted);font-size:13px}
+.kv-empty{color:var(--muted);font-size:13px;padding:22px 6px;text-align:center;margin:0}
+
+/* ── biểu đồ ── */
+.kv-svg{display:block;overflow:visible;font-family:var(--font-anthropic-sans)}
+.kv-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin:0 0 6px;color:var(--color-fg)}
+.kv-leg span{white-space:nowrap}
+.kv-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.kv-tick{font-size:11.5px;fill:var(--muted)}
+.kv-tick-on{fill:var(--color-fg);font-weight:700}
+.kv-cat{font-size:12.5px;fill:var(--muted)}
+.kv-val{font-size:12.5px;fill:var(--muted)}
+.kv-tm{font-size:12.5px;font-weight:500}
+.kv-grid{stroke:var(--line);stroke-dasharray:2 3}
+.kv-line{fill:none;stroke-width:2.2}
+.kv-zero{stroke:var(--line)}
+.kv-conn{stroke:var(--muted);stroke-dasharray:3 3;opacity:.55}
+.kv-lead{fill:none;stroke:var(--muted);opacity:.7}
+.kv-click{cursor:pointer}
+.kv-tip{position:absolute;z-index:5;pointer-events:none;background:var(--cds-surface-popover,var(--color-bg));border:1px solid var(--cds-border,var(--line));box-shadow:var(--cds-shadow-popover,0 4px 14px rgba(0,0,0,.14));border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.45;white-space:nowrap;color:var(--color-fg)}
+.kv-tip-h{font-weight:650;margin-bottom:2px}
+.kv-tip div:not(.kv-tip-h){color:var(--cds-text-secondary,var(--muted))}
+
+/* ── bảng ── */
+.kv-tablewrap{max-height:var(--th,330px);overflow:auto}
+.kv-tablewrap.dash-skeleton{min-height:160px}
+.kv-table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;font-variant-numeric:tabular-nums}
+.kv-table th{position:sticky;top:0;z-index:1;background:color-mix(in srgb,var(--color-fg) 4%,var(--color-bg));color:var(--muted);font-weight:500;text-align:left;padding:10px 8px 9px;border-bottom:1.5px solid var(--wine);white-space:nowrap}
+.kv-table th.kv-r{text-align:right}
+.kv-sorted{display:inline-flex;flex-direction:column;align-items:flex-start}
+.kv-sorted::after{content:'';width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid var(--muted);margin-top:3px}
+.kv-table td{padding:8px 8px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.kv-table td.kv-num{text-align:right;white-space:nowrap}
+.kv-parent td:first-child,.kv-total td:first-child{white-space:nowrap}
+.kv-child td{color:var(--muted);font-size:13px}
+.kv-child td:first-child{padding-left:36px}
+.kv-total td{font-weight:650;border-top:1px solid var(--line);border-bottom:0;position:sticky;bottom:0;background:var(--color-bg)}
+.kv-exp{width:15px;height:15px;border:1px solid color-mix(in srgb,var(--color-fg) 38%,transparent);border-radius:2px;background-color:transparent;color:var(--muted);font:600 12px/12px var(--font-anthropic-sans);padding:0;margin-right:10px;cursor:pointer;vertical-align:-2px}
+.kv-bw{display:flex;align-items:center;gap:10px;min-width:120px}
+.kv-bart{flex:1;min-width:30px;max-width:110px}
+.kv-bar{display:block;height:15px;background:var(--bar);border-radius:1px}
+.kv-barv{margin-left:auto;min-width:50px;text-align:right;white-space:nowrap}
+tr.kv-click:hover td{background:color-mix(in srgb,var(--color-fg) 3.5%,var(--color-bg))}
+tr.kv-sel td{background:color-mix(in srgb,var(--wine) 10%,var(--color-bg))}
+
+/* ── bản đồ nhiệt ── */
+.kv-heatwrap{overflow-x:auto}
+.kv-heatwrap.dash-skeleton{min-height:280px}
+.kv-heat{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.kv-heat th{font-weight:500;color:var(--muted);text-align:right;padding:6px 8px 7px;border-bottom:1.5px solid var(--wine);white-space:nowrap}
+.kv-heat th:first-child{text-align:left}
+.kv-heat th.kv-colsel{color:var(--wine);font-weight:700}
+.kv-heat td{padding:4px 8px;border-right:1px solid var(--color-bg);border-bottom:1px solid var(--color-bg)}
+.kv-heatcell{cursor:pointer}
+.kv-heatcell:hover{outline:1.5px solid var(--wine);outline-offset:-1.5px}
+.kv-heat td.kv-colsel{font-weight:650}
+.kv-rowh{white-space:nowrap;background:color-mix(in srgb,var(--color-fg) 4%,var(--color-bg));padding-right:14px!important}
+.kv-heat tr.kv-sel td{box-shadow:inset 0 2px 0 var(--wine),inset 0 -2px 0 var(--wine)}
+.kv-heat tr.kv-sel td.kv-rowh{color:var(--wine);font-weight:650}
+
+/* ── co giãn ── */
+@container kv (max-width:1180px){.kv-app{grid-template-columns:206px minmax(0,1fr)}.kv-main{padding:22px 20px 28px}.kv-kpi-v{font-size:26px}}
+@container kv (max-width:980px){.kv-grid2,.kv-grid2--even,.kv-grid2--wide{grid-template-columns:minmax(0,1fr)}
+  .kv-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kv-kpi:nth-child(3)::before{display:none}}
+@container kv (max-width:760px){.kv-app{grid-template-columns:minmax(0,1fr);min-height:0}
+  .kv-side{flex-direction:row;align-items:center;overflow-x:auto;padding:10px 12px;gap:4px}
+  .kv-brand{padding:0 10px 0 4px}.kv-brand b{font-size:15px}.kv-brand svg{width:30px;height:30px}
+  .kv-navh,.kv-art,.kv-foot{display:none}
+  .kv-nav{width:auto;white-space:nowrap;padding:8px 10px;font-size:13.5px}
+  .kv-head h1{font-size:24px}}
+@container kv (max-width:520px){.kv-kpis{grid-template-columns:minmax(0,1fr)}.kv-kpi::before{display:none}
+  .kv-main{padding:16px 12px 24px}.kv-ctrls{width:100%}.kv-ctrls .dash-select{flex:1 1 140px;width:auto}
+  .kv-brand small{display:none}.kv-loc{width:100%}.kv-cardhead>div:first-child{flex:1 1 100%}}
+
+@media print{
+  .kv-side,.kv-ctrls,.kv-exp,.kv-loc,.kv-tabs{display:none}
+  .kv-app{grid-template-columns:minmax(0,1fr)}
+  .kv-main{background:none}
+  .kv-page{break-before:page}
+  .kv-page:first-child{break-before:auto}
+  .kv-tablewrap{max-height:none;overflow:visible}
+  .kv-total td{position:static}
+}
+</style>
+<div class="kv-shell"><div class="kv-app">
+<nav class="kv-side" aria-label="Trang báo cáo"><div class="kv-brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 42 14v20L24 44 6 34V14Z" fill="#fff"/><path d="M6 14l18 10 18-10M24 24v20" fill="none" stroke="#7E2643" stroke-width="2.4" stroke-linejoin="round"/><path d="M15 9l18 10v7" fill="none" stroke="#7E2643" stroke-width="2.4" stroke-linejoin="round"/></svg><div><b>Kho vật tư</b><small>BÁO CÁO TUẦN</small></div></div><p class="kv-navh">VẬN HÀNH</p><button type="button" class="kv-nav" data-page="tong-quan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg><span>Tổng quan</span></button><button type="button" class="kv-nav" data-page="ton-kho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20.2 7.4v9.2L12 21.2 3.8 16.6V7.4Z"/><path d="M3.8 7.4 12 12l8.2-4.6M12 12v9.2"/></svg><span>Tồn kho</span></button><button type="button" class="kv-nav" data-page="nhap-kho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m0 0-4.5-4.5M12 14l4.5-4.5"/><path d="M4 14.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4.5"/></svg><span>Nhập kho</span></button><button type="button" class="kv-nav" data-page="xuat-kho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 14.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-4.5"/></svg><span>Xuất kho</span></button><p class="kv-navh">PHÂN TÍCH</p><button type="button" class="kv-nav" data-page="dich-vu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3.6 17.1a1.6 1.6 0 0 0 2.3 2.3l5.7-5.7a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.3-.5-.5-2.3Z"/></svg><span>Dịch vụ ngoài</span></button><button type="button" class="kv-nav" data-page="su-dung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.5h16.5M6.5 17V11M10.5 17V6.5M14.5 17v-8M18.5 17V4"/></svg><span>Sử dụng nhiều</span></button><button type="button" class="kv-nav" data-page="ton-lau"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4.5v3.8h3.8M12 7.5V12l3 2"/></svg><span>Tồn lâu</span></button><div class="kv-art"><svg viewBox="0 0 220 170" fill="none" stroke="#fff" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true">
+<path d="M20 98 98 58l100 46-78 42Z"/><path d="M20 98v38l100 46v-38M198 104v38l-78 42"/>
+<path d="M20 98 60 58l38 0M60 58l100 46"/>
+<path d="M32 92l66-34M44 86l66-34M56 80l66-34M68 74l66-34" opacity=".7"/>
+<path d="M36 108v30l26 12v-30Z"/><path d="M36 116l26 12M36 124l26 12M36 132l26 12" opacity=".7"/>
+<path d="M70 124v26l24 11v-26Z"/>
+<path d="M136 150l18-9 14 7-18 9Z"/><path d="M136 150v12l14 7v-12M168 148v12l-18 9"/>
+<path d="M150 136l14-7 12 6-14 7Z"/><path d="M150 136v10l12 6M176 135v10l-14 7"/>
+<path d="M0 160 60 130M10 168l70-36M110 170l90-46M140 170l80-41" opacity=".5"/>
+</svg></div><p class="kv-foot">Dữ liệu giả lập</p></nav>
+<main class="kv-main">
+<section class="kv-page" id="tong-quan" aria-labelledby="tong-quan-tieude"><header class="kv-head" id="tong-quan-dau">
+<div><h1 id="tong-quan-tieude">Tổng quan kho vật tư</h1>
+<p class="kv-sub"><span data-draw="khoang">—</span><span aria-hidden="true">·</span><span data-draw="donvi">—</span></p></div>
+<div class="kv-ctrls">
+<select class="dash-select kv-tuan" data-draw="tuanSel" data-source="tuan" aria-label="Tuần báo cáo"></select>
+<select class="dash-select kv-unit" aria-label="Đơn vị tiền"><option value="trieu">Triệu đồng</option><option value="nghin">Nghìn đồng</option></select>
+<button type="button" class="kv-reset">↺ Đặt lại</button>
+</div></header><div class="kv-kpis" id="tong-quan-chiso" data-embeddable><div class="kv-kpi kv-kpi--hero"><div class="kv-kpi-l">Tồn cuối kỳ</div><div class="kv-kpi-v"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_tq" data-field="tonCuoi" data-row="0" data-fmt="money">—</span></div><div class="kv-kpi-s"><span class="kv-chg dash-skeleton" data-draw="kpi" data-source="kpi_tq" data-field="tonCuoiDoi" data-row="0" data-fmt="chg">—</span> so với tuần trước</div></div><div class="kv-kpi"><div class="kv-kpi-l">Tổng nhập</div><div class="kv-kpi-v"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_tq" data-field="tongNhap" data-row="0" data-fmt="money">—</span></div><div class="kv-kpi-s"><span class="kv-chg dash-skeleton" data-draw="kpi" data-source="kpi_tq" data-field="tongNhapDoi" data-row="0" data-fmt="chg">—</span> so với tuần trước</div></div><div class="kv-kpi"><div class="kv-kpi-l">Tổng xuất</div><div class="kv-kpi-v"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_tq" data-field="tongXuat" data-row="0" data-fmt="money">—</span></div><div class="kv-kpi-s"><span class="kv-chg dash-skeleton" data-draw="kpi" data-source="kpi_tq" data-field="tongXuatDoi" data-row="0" data-fmt="chg">—</span> so với tuần trước</div></div><div class="kv-kpi"><div class="kv-kpi-l">Tồn lâu</div><div class="kv-kpi-v"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_tq" data-field="tonLau" data-row="0" data-fmt="money">—</span></div><div class="kv-kpi-s"><span class="kv-chg dash-skeleton" data-draw="kpi" data-source="kpi_tq" data-field="tonLauDoi" data-row="0" data-fmt="chg">—</span> so với tuần trước</div></div></div><div class="kv-grid2"><article class="kv-card " id="tong-quan-cot" data-embeddable><div class="kv-cardhead"><div><h2>Nhập và xuất 12 tuần</h2><p class="kv-note">Cột đậm là tuần đang chọn · chọn một cột để đổi tuần · <span data-draw="donvi">—</span></p></div></div><div class="kv-chart dash-skeleton" data-draw="tq_cot" data-source="tq_tuan" style="--h:270px"></div></article><article class="kv-card " id="tong-quan-buoc" data-embeddable><div class="kv-cardhead"><div><h2>Từ tồn đầu đến tồn cuối</h2><p class="kv-note">Tuần đang chọn · cộng nhập, trừ xuất · <span data-draw="donvi">—</span></p></div></div><div class="kv-chart dash-skeleton" data-draw="tq_buoc" data-source="tq_buoc" style="--h:270px"></div></article></div><article class="kv-card " id="tong-quan-bang" data-embeddable><div class="kv-cardhead"><div><h2>Cân đối nhập, xuất và tồn kho</h2><p class="kv-note">Mỗi dòng là một tuần · chọn một dòng để đổi tuần báo cáo.</p></div></div><div class="kv-tablewrap dash-skeleton" style="--th:420px"><table class="kv-table" data-source="tq_tuan" data-row-key="Tuan"><thead><tr><th data-field="nhan">Tuần</th><th data-field="TuNgay">Từ ngày</th><th data-field="tonDau" class="kv-r">Tồn đầu</th><th data-field="muaNCC" class="kv-r">Mua NCC</th><th data-field="traVe" class="kv-r">Trả về</th><th data-field="tongXuat" class="kv-r">Tổng xuất</th><th data-field="bienDong" class="kv-r">Biến động</th><th data-field="tonCuoi" class="kv-r">Tồn cuối</th><th data-field="tonLau" class="kv-r">Tồn lâu</th><th data-field="dichVu" class="kv-r">Dịch vụ</th></tr></thead><tbody data-draw="tq_bang"></tbody></table></div></article></section><section class="kv-page" id="ton-kho" aria-labelledby="ton-kho-tieude" hidden><header class="kv-head" id="ton-kho-dau">
+<div><h1 id="ton-kho-tieude">Cơ cấu tồn kho</h1>
+<p class="kv-sub"><span data-draw="khoang">—</span><span aria-hidden="true">·</span><span data-draw="donvi">—</span></p></div>
+<div class="kv-ctrls">
+<select class="dash-select kv-tuan" data-draw="tuanSel" data-source="tuan" aria-label="Tuần báo cáo"></select>
+<select class="dash-select kv-unit" aria-label="Đơn vị tiền"><option value="trieu">Triệu đồng</option><option value="nghin">Nghìn đồng</option></select>
+<button type="button" class="kv-reset">↺ Đặt lại</button>
+</div></header><div class="kv-kpis" id="ton-kho-chiso" data-embeddable><div class="kv-kpi kv-kpi--hero"><div class="kv-kpi-l">Tồn cuối kỳ</div><div class="kv-kpi-v"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_tk" data-field="tonCuoi" data-row="0" data-fmt="money">—</span></div><div class="kv-kpi-s"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_tk" data-field="soKho" data-row="0" data-fmt="int">—</span> kho</div></div><div class="kv-kpi"><div class="kv-kpi-l"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_tk" data-field="tenKhoA" data-row="0" data-fmt="text">—</span></div><div class="kv-kpi-v"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_tk" data-field="khoA" data-row="0" data-fmt="money">—</span></div><div class="kv-kpi-s"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_tk" data-field="khoAPct" data-row="0" data-fmt="pct">—</span> tổng tồn</div></div><div class="kv-kpi"><div class="kv-kpi-l"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_tk" data-field="tenKhoB" data-row="0" data-fmt="text">—</span></div><div class="kv-kpi-v"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_tk" data-field="khoB" data-row="0" data-fmt="money">—</span></div><div class="kv-kpi-s"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_tk" data-field="khoBPct" data-row="0" data-fmt="pct">—</span> tổng tồn</div></div><div class="kv-kpi"><div class="kv-kpi-l">Chưa phân nhóm</div><div class="kv-kpi-v"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_tk" data-field="chuaPN" data-row="0" data-fmt="money">—</span></div><div class="kv-kpi-s"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_tk" data-field="chuaPNPct" data-row="0" data-fmt="pct">—</span> tổng tồn</div></div></div><div class="kv-grid2 kv-grid2--even"><article class="kv-card " id="ton-kho-nhom" data-embeddable><div class="kv-cardhead"><div><h2>Giá trị tồn theo nhóm</h2><p class="kv-note">7 nhóm lớn nhất · Còn lại gồm phần chưa phân nhóm</p></div></div><div class="kv-chart dash-skeleton" data-draw="tk_nhom" data-source="tk_nhom" style="--h:292px"></div></article><article class="kv-card " id="ton-kho-kho" data-embeddable><div class="kv-cardhead"><div><h2>Phân bổ theo kho</h2><p class="kv-note">12 tuần · <span data-draw="donvi">—</span></p></div></div><div class="kv-chart dash-skeleton" data-draw="tk_kho" data-source="tk_kho" style="--h:280px"></div></article></div><article class="kv-card " id="ton-kho-bang" data-embeddable><div class="kv-cardhead"><div><h2>Tồn theo nhóm và mặt hàng</h2><p class="kv-note">Chọn dấu + để xem vật tư. Không chọn kho thì là số chung của hai kho.</p></div><select class="dash-select kv-loc" data-draw="loc" data-param="khoTk" data-list="kho" data-all="Tất cả kho" data-source="kho" aria-label="Lọc theo kho"></select></div><div class="kv-tablewrap dash-skeleton" style="--th:330px"><table class="kv-table" data-source="tk_bang" data-row-key="key"><thead><tr><th data-field="ten">Nhóm</th><th data-field="giaTri" class="kv-r"><span class="kv-sorted">Giá trị tồn</span></th><th data-field="tyTrong">Tỷ trọng</th><th data-field="soMH" class="kv-r">Số mặt hàng</th></tr></thead><tbody data-draw="tk_bang"></tbody></table></div></article></section><section class="kv-page" id="nhap-kho" aria-labelledby="nhap-kho-tieude" hidden><header class="kv-head" id="nhap-kho-dau">
+<div><h1 id="nhap-kho-tieude">Nhập kho trong tuần</h1>
+<p class="kv-sub"><span data-draw="khoang">—</span><span aria-hidden="true">·</span><span data-draw="donvi">—</span></p></div>
+<div class="kv-ctrls">
+<select class="dash-select kv-tuan" data-draw="tuanSel" data-source="tuan" aria-label="Tuần báo cáo"></select>
+<select class="dash-select kv-unit" aria-label="Đơn vị tiền"><option value="trieu">Triệu đồng</option><option value="nghin">Nghìn đồng</option></select>
+<button type="button" class="kv-reset">↺ Đặt lại</button>
+</div></header><div class="kv-kpis" id="nhap-kho-chiso" data-embeddable><div class="kv-kpi kv-kpi--hero"><div class="kv-kpi-l">Tổng nhập</div><div class="kv-kpi-v"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_nk" data-field="tongNhap" data-row="0" data-fmt="money">—</span></div><div class="kv-kpi-s">Nhập NCC và hàng trả về</div></div><div class="kv-kpi"><div class="kv-kpi-l">Nhập từ NCC</div><div class="kv-kpi-v"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_nk" data-field="muaNCC" data-row="0" data-fmt="money">—</span></div><div class="kv-kpi-s"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_nk" data-field="soNCC" data-row="0" data-fmt="int">—</span> nhà cung cấp</div></div><div class="kv-kpi"><div class="kv-kpi-l">Công trình trả về</div><div class="kv-kpi-v"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_nk" data-field="traVe" data-row="0" data-fmt="money">—</span></div><div class="kv-kpi-s"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_nk" data-field="soCTTra" data-row="0" data-fmt="int">—</span> công trình trả về</div></div><div class="kv-kpi"><div class="kv-kpi-l">Top 3 nhà cung cấp</div><div class="kv-kpi-v"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_nk" data-field="top3Pct" data-row="0" data-fmt="pct">—</span></div><div class="kv-kpi-s">Tỷ trọng trong nhập NCC</div></div></div><div class="kv-grid2"><article class="kv-card " id="nhap-kho-ncc" data-embeddable><div class="kv-cardhead"><div><h2>Mức tập trung nhà cung cấp</h2><p class="kv-note">Tiền nhập theo nhà cung cấp · <span data-draw="donvi">—</span> và tỷ lệ lũy kế</p></div></div><div class="kv-chart dash-skeleton" data-draw="nk_ncc" data-source="nk_ncc" style="--h:300px"></div></article><article class="kv-card " id="nhap-kho-trave" data-embeddable><div class="kv-cardhead"><div><h2>Hàng công trình trả về</h2><p class="kv-note"><span data-draw="donvi">—</span> · theo công trình</p></div></div><div class="kv-chart dash-skeleton" data-draw="nk_trave" data-source="nk_trave" style="--h:240px"></div></article></div><article class="kv-card " id="nhap-kho-bang" data-embeddable><div class="kv-cardhead"><div><h2>Chi tiết nhập kho</h2><p class="kv-note">Chọn dấu + để xem kho nhận và số lượng từng mặt hàng.</p></div><div class="kv-tools"><div class="kv-tabs" role="group" aria-label="Nguồn nhập"><button type="button" class="kv-tab" data-tab="ncc">Nhập NCC</button><button type="button" class="kv-tab" data-tab="trave">Trả về</button></div><select class="dash-select kv-loc" data-draw="loc" data-param="khoNk" data-list="kho" data-all="Tất cả kho" data-source="kho" aria-label="Lọc theo kho nhận"></select></div></div><div class="kv-tablewrap dash-skeleton" style="--th:330px"><table class="kv-table" data-source="nk_bang" data-row-key="key"><thead><tr><th data-field="ten"><span data-tabtext="ncc">Nhà cung cấp</span><span data-tabtext="trave" hidden>Công trình</span></th><th data-field="giaTri" class="kv-r"><span class="kv-sorted"><span data-tabtext="ncc">Nhập NCC</span><span data-tabtext="trave" hidden>Trả về</span></span></th><th data-field="tyTrong">Tỷ trọng</th><th data-field="kho">Kho nhận</th><th data-field="soLuong" class="kv-r">Số lượng</th></tr></thead><tbody data-draw="nk_bang"></tbody></table></div></article></section><section class="kv-page" id="xuat-kho" aria-labelledby="xuat-kho-tieude" hidden><header class="kv-head" id="xuat-kho-dau">
+<div><h1 id="xuat-kho-tieude">Xuất theo công trình</h1>
+<p class="kv-sub"><span data-draw="khoang">—</span><span aria-hidden="true">·</span><span data-draw="donvi">—</span></p></div>
+<div class="kv-ctrls">
+<select class="dash-select kv-tuan" data-draw="tuanSel" data-source="tuan" aria-label="Tuần báo cáo"></select>
+<select class="dash-select kv-unit" aria-label="Đơn vị tiền"><option value="trieu">Triệu đồng</option><option value="nghin">Nghìn đồng</option></select>
+<button type="button" class="kv-reset">↺ Đặt lại</button>
+</div></header><div class="kv-kpis" id="xuat-kho-chiso" data-embeddable><div class="kv-kpi kv-kpi--hero"><div class="kv-kpi-l">Tổng xuất</div><div class="kv-kpi-v"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_xk" data-field="tongXuat" data-row="0" data-fmt="money">—</span></div><div class="kv-kpi-s"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_xk" data-field="soCT" data-row="0" data-fmt="int">—</span> công trình</div></div><div class="kv-kpi"><div class="kv-kpi-l">Xuất nhiều nhất</div><div class="kv-kpi-v"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_xk" data-field="xuatMax" data-row="0" data-fmt="money">—</span></div><div class="kv-kpi-s"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_xk" data-field="ctMax" data-row="0" data-fmt="text">—</span></div></div><div class="kv-kpi"><div class="kv-kpi-l">Hàng trả về</div><div class="kv-kpi-v"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_xk" data-field="traVe" data-row="0" data-fmt="money">—</span></div><div class="kv-kpi-s">Theo dõi riêng</div></div><div class="kv-kpi"><div class="kv-kpi-l">Dịch vụ ngoài</div><div class="kv-kpi-v"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_xk" data-field="dichVu" data-row="0" data-fmt="money">—</span></div><div class="kv-kpi-s">Ngoài tiền xuất</div></div></div><article class="kv-card " id="xuat-kho-nhiet" data-embeddable><div class="kv-cardhead"><div><h2>Cường độ xuất hàng qua 12 tuần</h2><p class="kv-note">Màu đậm là giá trị xuất cao · <span data-draw="donvi">—</span>. Chọn một ô để xem công trình đó ở bảng dưới.</p></div></div><div class="kv-heatwrap dash-skeleton"><table class="kv-heat" data-draw="xk_heat" data-source="xk_heat" data-row-key="MaCT"></table></div></article><div class="kv-grid2 kv-grid2--wide"><article class="kv-card " id="xuat-kho-bang" data-embeddable><div class="kv-cardhead"><div><h2>Đối chiếu công trình</h2><p class="kv-note">Trả về và dịch vụ chỉ hiện ở cấp công trình.</p></div><select class="dash-select kv-loc" data-draw="loc" data-param="ctXk" data-list="congtrinh" data-all="Tất cả công trình" data-source="congtrinh" aria-label="Lọc theo công trình"></select></div><div class="kv-tablewrap dash-skeleton" style="--th:330px"><table class="kv-table" data-source="xk_bang" data-row-key="key"><thead><tr><th data-field="ten">Công trình</th><th data-field="giaTri" class="kv-r"><span class="kv-sorted">Xuất kho</span></th><th data-field="tyTrong">Tỷ trọng</th><th data-field="traVe" class="kv-r">Trả về</th><th data-field="dichVu" class="kv-r">Dịch vụ</th></tr></thead><tbody data-draw="xk_bang"></tbody></table></div></article><article class="kv-card " id="xuat-kho-baotri" data-embeddable><div class="kv-cardhead"><div><h2>Phiếu bảo trì chưa định giá</h2><p class="kv-note">Giữ trống tiền khi chưa có đơn giá</p></div></div><div class="kv-tablewrap dash-skeleton" style="--th:330px"><table class="kv-table" data-source="xk_baotri" data-row-key="MaBaoTri"><thead><tr><th data-field="MaBaoTri">Phiếu</th><th data-field="vatTu">Vật tư</th><th data-field="soLuong" class="kv-r">SL</th></tr></thead><tbody data-draw="xk_baotri"></tbody></table></div></article></div></section><section class="kv-page" id="dich-vu" aria-labelledby="dich-vu-tieude" hidden><header class="kv-head" id="dich-vu-dau">
+<div><h1 id="dich-vu-tieude">Chi phí dịch vụ ngoài</h1>
+<p class="kv-sub"><span data-draw="khoang">—</span><span aria-hidden="true">·</span><span data-draw="donvi">—</span></p></div>
+<div class="kv-ctrls">
+<select class="dash-select kv-tuan" data-draw="tuanSel" data-source="tuan" aria-label="Tuần báo cáo"></select>
+<select class="dash-select kv-unit" aria-label="Đơn vị tiền"><option value="trieu">Triệu đồng</option><option value="nghin">Nghìn đồng</option></select>
+<button type="button" class="kv-reset">↺ Đặt lại</button>
+</div></header><div class="kv-kpis" id="dich-vu-chiso" data-embeddable><div class="kv-kpi kv-kpi--hero"><div class="kv-kpi-l">Tổng chi phí</div><div class="kv-kpi-v"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_dv" data-field="tongCP" data-row="0" data-fmt="money">—</span></div><div class="kv-kpi-s">Tách khỏi chi phí vật tư</div></div><div class="kv-kpi"><div class="kv-kpi-l">Công trình</div><div class="kv-kpi-v"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_dv" data-field="soCT" data-row="0" data-fmt="int">—</span></div><div class="kv-kpi-s"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_dv" data-field="soDong" data-row="0" data-fmt="int">—</span> dòng dịch vụ</div></div><div class="kv-kpi"><div class="kv-kpi-l">Loại dịch vụ</div><div class="kv-kpi-v"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_dv" data-field="soLoai" data-row="0" data-fmt="int">—</span></div><div class="kv-kpi-s">Có phát sinh trong tuần</div></div><div class="kv-kpi"><div class="kv-kpi-l">Chi phí lớn nhất</div><div class="kv-kpi-v"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_dv" data-field="cpMax" data-row="0" data-fmt="money">—</span></div><div class="kv-kpi-s"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_dv" data-field="ctMax" data-row="0" data-fmt="text">—</span></div></div></div><div class="kv-grid2"><article class="kv-card " id="dich-vu-tuan" data-embeddable><div class="kv-cardhead"><div><h2>Chi phí theo loại dịch vụ</h2><p class="kv-note">12 tuần · <span data-draw="donvi">—</span></p></div></div><div class="kv-chart dash-skeleton" data-draw="dv_tuan" data-source="dv_tuan" style="--h:290px"></div></article><article class="kv-card " id="dich-vu-ct" data-embeddable><div class="kv-cardhead"><div><h2>Tỷ trọng theo công trình</h2><p class="kv-note"><span data-draw="donvi">—</span> · rê chuột để xem từng loại</p></div></div><div class="kv-chart dash-skeleton" data-draw="dv_ct" data-source="dv_ct dv_tuan" style="--h:240px"></div></article></div><article class="kv-card " id="dich-vu-bang" data-embeddable><div class="kv-cardhead"><div><h2>Chi tiết dịch vụ ngoài</h2><p class="kv-note">Dịch vụ được theo dõi riêng với xuất vật tư.</p></div><select class="dash-select kv-loc" data-draw="loc" data-param="ctDv" data-list="congtrinh" data-all="Tất cả công trình" data-source="congtrinh" aria-label="Lọc theo công trình"></select></div><div class="kv-tablewrap dash-skeleton" style="--th:330px"><table class="kv-table" data-source="dv_bang" data-row-key="SoPhieu"><thead><tr><th data-field="congTrinh">Công trình</th><th data-field="giaTri" class="kv-r"><span class="kv-sorted">Dịch vụ ngoài</span></th><th data-field="LoaiDV">Dịch vụ</th><th data-field="tyTrong">Tỷ trọng</th></tr></thead><tbody data-draw="dv_bang"></tbody></table></div></article></section><section class="kv-page" id="su-dung" aria-labelledby="su-dung-tieude" hidden><header class="kv-head" id="su-dung-dau">
+<div><h1 id="su-dung-tieude">Vật tư sử dụng nhiều</h1>
+<p class="kv-sub"><span data-draw="khoang">—</span><span aria-hidden="true">·</span><span data-draw="donvi">—</span></p></div>
+<div class="kv-ctrls">
+<select class="dash-select kv-tuan" data-draw="tuanSel" data-source="tuan" aria-label="Tuần báo cáo"></select>
+<select class="dash-select kv-unit" aria-label="Đơn vị tiền"><option value="trieu">Triệu đồng</option><option value="nghin">Nghìn đồng</option></select>
+<button type="button" class="kv-reset">↺ Đặt lại</button>
+</div></header><div class="kv-kpis" id="su-dung-chiso" data-embeddable><div class="kv-kpi kv-kpi--hero"><div class="kv-kpi-l"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_sd" data-field="soVT" data-row="0" data-fmt="int">—</span> vật tư dùng nhiều</div><div class="kv-kpi-v"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_sd" data-field="dungNhieu" data-row="0" data-fmt="money">—</span></div><div class="kv-kpi-s"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_sd" data-field="dungNhieuPct" data-row="0" data-fmt="pct">—</span> tổng xuất</div></div><div class="kv-kpi"><div class="kv-kpi-l">Tổng xuất</div><div class="kv-kpi-v"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_sd" data-field="tongXuat" data-row="0" data-fmt="money">—</span></div><div class="kv-kpi-s">Tất cả vật tư</div></div><div class="kv-kpi"><div class="kv-kpi-l">Vật tư đứng đầu</div><div class="kv-kpi-v"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_sd" data-field="dauGiaTri" data-row="0" data-fmt="money">—</span></div><div class="kv-kpi-s"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_sd" data-field="dauTen" data-row="0" data-fmt="text">—</span></div></div><div class="kv-kpi"><div class="kv-kpi-l">Phần còn lại</div><div class="kv-kpi-v"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_sd" data-field="conLai" data-row="0" data-fmt="money">—</span></div><div class="kv-kpi-s">Ngoài nhóm <span class=" dash-skeleton" data-draw="kpi" data-source="kpi_sd" data-field="soVT" data-row="0" data-fmt="int">—</span> vật tư</div></div></div><div class="kv-grid2"><article class="kv-card " id="su-dung-doi" data-embeddable><div class="kv-cardhead"><div><h2>Thay đổi giá trị xuất</h2><p class="kv-note">3 mức tăng và 3 mức giảm lớn nhất so với tuần trước · <span data-draw="donvi">—</span></p></div></div><div class="kv-chart dash-skeleton" data-draw="sd_doi" data-source="sd_doi" style="--h:250px"></div></article><article class="kv-card " id="su-dung-cocau" data-embeddable><div class="kv-cardhead"><div><h2>Cơ cấu sử dụng</h2><p class="kv-note">Tỷ trọng của nhóm dùng nhiều trong tổng xuất</p></div></div><div class="kv-chart dash-skeleton" data-draw="sd_cocau" data-source="sd_cocau" style="--h:262px"></div></article></div><article class="kv-card " id="su-dung-bang" data-embeddable><div class="kv-cardhead"><div><h2>Vật tư theo công trình</h2><p class="kv-note">Chọn dấu + để xem từng công trình. Thay đổi tính so với tuần trước.</p></div><select class="dash-select kv-loc" data-draw="loc" data-param="ctSd" data-list="congtrinh" data-all="Tất cả công trình" data-source="congtrinh" aria-label="Lọc theo công trình"></select></div><div class="kv-tablewrap dash-skeleton" style="--th:330px"><table class="kv-table" data-source="sd_bang" data-row-key="key"><thead><tr><th data-field="ten">Vật tư</th><th data-field="giaTri" class="kv-r"><span class="kv-sorted">Dùng nhiều</span></th><th data-field="tyTrong">Tỷ trọng</th><th data-field="thayDoi" class="kv-r">Thay đổi</th><th data-field="soLuong" class="kv-r">Số lượng</th></tr></thead><tbody data-draw="sd_bang"></tbody></table></div></article></section><section class="kv-page" id="ton-lau" aria-labelledby="ton-lau-tieude" hidden><header class="kv-head" id="ton-lau-dau">
+<div><h1 id="ton-lau-tieude">Vật tư tồn lâu</h1>
+<p class="kv-sub"><span data-draw="khoang">—</span><span aria-hidden="true">·</span><span data-draw="donvi">—</span></p></div>
+<div class="kv-ctrls">
+<select class="dash-select kv-tuan" data-draw="tuanSel" data-source="tuan" aria-label="Tuần báo cáo"></select>
+<select class="dash-select kv-unit" aria-label="Đơn vị tiền"><option value="trieu">Triệu đồng</option><option value="nghin">Nghìn đồng</option></select>
+<button type="button" class="kv-reset">↺ Đặt lại</button>
+</div></header><div class="kv-kpis" id="ton-lau-chiso" data-embeddable><div class="kv-kpi kv-kpi--hero"><div class="kv-kpi-l">Tổng tồn lâu</div><div class="kv-kpi-v"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_tl" data-field="tongTL" data-row="0" data-fmt="money">—</span></div><div class="kv-kpi-s"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_tl" data-field="soMH" data-row="0" data-fmt="int">—</span> mặt hàng · <span class=" dash-skeleton" data-draw="kpi" data-source="kpi_tl" data-field="pctTonKho" data-row="0" data-fmt="pct">—</span> tổng tồn</div></div><div class="kv-kpi"><div class="kv-kpi-l">Ghi nhận năm N−2</div><div class="kv-kpi-v"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_tl" data-field="n2GiaTri" data-row="0" data-fmt="money">—</span></div><div class="kv-kpi-s"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_tl" data-field="n2Nam" data-row="0" data-fmt="text">—</span> · <span class=" dash-skeleton" data-draw="kpi" data-source="kpi_tl" data-field="n2Lo" data-row="0" data-fmt="int">—</span> lô</div></div><div class="kv-kpi"><div class="kv-kpi-l">Ghi nhận năm N−1</div><div class="kv-kpi-v"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_tl" data-field="n1GiaTri" data-row="0" data-fmt="money">—</span></div><div class="kv-kpi-s"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_tl" data-field="n1Nam" data-row="0" data-fmt="text">—</span> · <span class=" dash-skeleton" data-draw="kpi" data-source="kpi_tl" data-field="n1Lo" data-row="0" data-fmt="int">—</span> lô</div></div><div class="kv-kpi"><div class="kv-kpi-l">Ngoài tổng tồn</div><div class="kv-kpi-v"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_tl" data-field="ngoaiGiaTri" data-row="0" data-fmt="money">—</span></div><div class="kv-kpi-s"><span class=" dash-skeleton" data-draw="kpi" data-source="kpi_tl" data-field="ngoaiTen" data-row="0" data-fmt="text">—</span></div></div></div><div class="kv-grid2"><article class="kv-card " id="ton-lau-lo" data-embeddable><div class="kv-cardhead"><div><h2>Số lượng và giá trị từng lô</h2><p class="kv-note">Mỗi điểm là một lô · trục ngang là số lượng, trục dọc là <span data-draw="donvi">—</span></p></div></div><div class="kv-chart dash-skeleton" data-draw="tl_lo" data-source="tl_lo" style="--h:290px"></div></article><article class="kv-card " id="ton-lau-nam" data-embeddable><div class="kv-cardhead"><div><h2>Năm ghi nhận</h2><p class="kv-note">Chọn năm để lọc danh sách bên dưới</p></div></div><div class="kv-tablewrap dash-skeleton" style="--th:200px"><table class="kv-table" data-source="tl_nam" data-row-key="nam"><thead><tr><th data-field="nam">Năm</th><th data-field="soLo" class="kv-r">Số lô</th><th data-field="giaTri" class="kv-r"><span class="kv-sorted">Tồn lâu</span></th></tr></thead><tbody data-draw="tl_nam"></tbody></table></div><p class="kv-foot2">Năm ghi nhận theo sổ kho. Chưa có ngày xuất gần nhất của từng lô.</p></article></div><article class="kv-card " id="ton-lau-bang" data-embeddable><div class="kv-cardhead"><div><h2>Danh sách tồn lâu</h2><p class="kv-note">Số lượng theo đơn vị riêng của từng vật tư.</p></div><select class="dash-select kv-loc" data-draw="loc" data-param="khoTl" data-list="kho" data-all="Tất cả kho" data-source="kho" aria-label="Lọc theo kho"></select></div><div class="kv-tablewrap dash-skeleton" style="--th:330px"><table class="kv-table" data-source="tl_bang" data-row-key="MaLo"><thead><tr><th data-field="ten">Vật tư</th><th data-field="giaTri" class="kv-r"><span class="kv-sorted">Tồn lâu</span></th><th data-field="soLuong" class="kv-r">SL</th><th data-field="dvt">ĐVT</th><th data-field="ghiNhan">Ghi nhận</th><th data-field="ghiChu">Ghi chú</th></tr></thead><tbody data-draw="tl_bang"></tbody></table></div></article></section>
+</main>
+</div></div>
+<script src="kv-calc.js"></script>
+<script src="kv-draw.js"></script>

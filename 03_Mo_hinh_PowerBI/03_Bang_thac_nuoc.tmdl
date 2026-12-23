@@ -1,0 +1,24 @@
+createOrReplace
+
+	table Buoc
+
+		measure 'Giá trị bước' = SWITCH(SELECTEDVALUE(Buoc[Thu]), 1, [Tồn đầu], 2, [Nhập NCC], 3, [Trả về], 4, -[Tổng xuất])
+			formatString: #,0.0
+
+		column Thu
+			dataType: int64
+			isDataTypeInferred
+			formatString: 0
+			summarizeBy: none
+			sourceColumn: [Thu]
+
+		column Buoc
+			dataType: string
+			isDataTypeInferred
+			summarizeBy: none
+			sourceColumn: [Buoc]
+			sortByColumn: Thu
+
+		partition Buoc = calculated
+			mode: import
+			source = DATATABLE("Thu", INTEGER, "Buoc", STRING, {{1, "Tồn đầu"}, {2, "Nhập NCC"}, {3, "Trả về"}, {4, "Xuất kho"}})
