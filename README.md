@@ -2,7 +2,7 @@
 
 Báo cáo Power BI 7 trang theo dõi nhập, xuất và tồn kho vật tư theo tuần cho một doanh nghiệp xây lắp, trên dữ liệu giả lập 12 tuần (01/06 – 23/08/2026).
 
-**Xem báo cáo:** [Mở trong Power BI](https://app.powerbi.com/groups/me/reports/a0c6c8d7-68d4-4c82-9899-acacf2cf14ed). Link này đang ở chế độ riêng tư, người khác mở sẽ không xem được.
+**Xem báo cáo:** [bản PDF](Portfolio_Dashboard_Kho_Vat_Tu.pdf) · [ảnh 7 trang](#ảnh-7-trang-báo-cáo) · [file Power BI](Warehouse_Inventory_Dashboard.pbix) (mở bằng Power BI Desktop)
 
 ![Trang Tổng quan](01_Anh_chup/01_Tong_quan.png)
 
@@ -29,6 +29,36 @@ Mỗi tuần, quản lý kho cần trả lời nhanh các câu hỏi sau:
 | Tồn lâu | Lô hàng cần điều phối | Biểu đồ phân tán số lượng × giá trị theo lô, bảng theo năm và danh sách lô |
 
 Mọi trang dùng chung một ô chọn tuần (đồng bộ giữa các trang) và có thanh điều hướng bên trái.
+
+## Ảnh 7 trang báo cáo
+
+**Tổng quan**
+
+![Trang Tổng quan](01_Anh_chup/01_Tong_quan.png)
+
+**Tồn kho**
+
+![Trang Tồn kho](01_Anh_chup/02_Ton_kho.png)
+
+**Nhập kho**
+
+![Trang Nhập kho](01_Anh_chup/03_Nhap_kho.png)
+
+**Xuất kho**
+
+![Trang Xuất kho](01_Anh_chup/04_Xuat_kho.png)
+
+**Dịch vụ ngoài**
+
+![Trang Dịch vụ ngoài](01_Anh_chup/05_Dich_vu_ngoai.png)
+
+**Sử dụng nhiều**
+
+![Trang Sử dụng nhiều](01_Anh_chup/06_Su_dung_nhieu.png)
+
+**Tồn lâu**
+
+![Trang Tồn lâu](01_Anh_chup/07_Ton_lau.png)
 
 ## Mô hình dữ liệu
 
